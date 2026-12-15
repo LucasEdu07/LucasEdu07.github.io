@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucas Souza · AI Engineer</title>
-<meta name="description" content="Lucas Souza, AI Engineer in São José dos Campos, Brazil. I put AI coding agents to work on production code and build the checks, approvals and pipelines that make it safe to ship.">
+<meta name="description" content="Lucas Souza, AI engineer in São José dos Campos, Brazil. I use coding agents on production software and build the checks around them.">
+<link rel="alternate" hreflang="en" href="https://lucasedu07.github.io/?lang=en">
+<link rel="alternate" hreflang="pt-BR" href="https://lucasedu07.github.io/?lang=pt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..600,0..100,0..1&family=Fragment+Mono:ital@0;1&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -35,6 +37,8 @@ nav { position: fixed; inset: 0 0 auto 0; z-index: 10; transition: transform .5s
 nav.hide { transform: translateY(-100%); }
 nav.solid { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); }
 nav .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+nav a.lang { font: 400 13px var(--mono); color: var(--mute); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; transition: color .2s, border-color .2s; }
+nav a.lang:hover { color: var(--ink); border-color: var(--mute); }
 nav .me { font-weight: 600; font-stretch: 88%; letter-spacing: -.02em; font-size: 18px; margin-right: auto; }
 nav .me span { color: var(--agent); }
 nav a.l { font-size: 15px; color: var(--mute); transition: color .2s; }
@@ -119,10 +123,6 @@ h2 em { color: var(--agent); font-weight: 400; }
 .ps-top { position: absolute; top: 30px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 18px; font-size: 15px; }
 .ps-top .sec { margin-right: auto; opacity: .85; }
 .ps-top .sec b { font-weight: 500; }
-.ps-top .user { display: flex; align-items: center; gap: 10px; }
-.ps-top .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; font-size: 14px;
-  background: linear-gradient(135deg, #2de2e6, #7b5cff); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-.ps-top .clock { font-size: 22px; font-weight: 300; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
 .ps-row { position: absolute; top: 19%; left: calc(6vw - 14px); right: 0; padding: 14px; overflow: hidden; }
 .ps-track { display: flex; align-items: flex-start; gap: 12px; transition: transform .5s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
 .ps-tile { position: relative; flex: none; width: 140px; height: 140px; border-radius: 3px; overflow: hidden; background: #0d2350 center 0 / cover no-repeat;
@@ -157,7 +157,7 @@ h2 em { color: var(--agent); font-weight: 400; }
 .ps-foot { position: absolute; right: 6vw; bottom: 1.6vh; font-size: 12px; opacity: .5; }
 @media (max-width: 760px) {
   .ps { height: auto; min-height: 0; padding: 84px 0 40px; margin-top: 100px; }
-  .ps-top { top: 24px; left: 20px; right: 20px; } .ps-top .user > span:not(.av) { display: none; }
+  .ps-top { top: 24px; left: 20px; right: 20px; }
   .ps-row { position: relative; top: 0; left: 6px; padding: 14px; }
   .ps-tile { width: 92px; height: 92px; } .ps-tile.on { width: 150px; height: 150px; }
   .ps-name { position: relative; top: 0; left: 20px; margin-top: 4px; }
@@ -207,11 +207,6 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
   .path { grid-template-columns: 1fr 1fr; row-gap: 48px; }
   .path .rail { display: none; }
   .stop::before { top: -20px; }
-  .stage { grid-template-columns: 1fr; gap: 28px; min-height: 0; }
-  .stage .screen { order: -1; }
-  .library { min-height: 0; margin-top: 100px; padding-top: 72px; }
-  .tile { width: 108px; }
-  .hint { display: none; }
   .about { grid-template-columns: 1fr; gap: 40px; }
   .row { grid-template-columns: 1fr auto; } .row span:not(.mono) { grid-column: 1 / -1; grid-row: 2; }
   .chapter { padding-top: 112px; }
@@ -220,7 +215,7 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
   .hero::before { animation: none; }
   .portrait { opacity: 1 !important; transform: none !important; filter: none !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  [data-r], h1 .human .w, .lede, .shelf .tile { opacity: 1 !important; transform: none !important; filter: none !important; }
+  [data-r], h1 .human .w, .lede { opacity: 1 !important; transform: none !important; filter: none !important; }
   [data-split] .w > span { transform: none !important; }
   h1 em::after { transform: scaleX(1) !important; }
 }
@@ -231,9 +226,10 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
 <nav>
   <div class="wrap">
     <a class="me" href="#top">Lucas Souza<span>.</span></a>
-    <a class="l" href="#work">Work</a>
-    <a class="l" href="#about">About</a>
-    <a class="l" href="#contact">Contact</a>
+    <a class="l" href="#work" data-i18n="navWork">Work</a>
+    <a class="l" href="#about" data-i18n="navAbout">About</a>
+    <a class="l" href="#contact" data-i18n="navContact">Contact</a>
+    <a class="lang" href="?lang=pt" hreflang="pt-BR" lang="pt-BR">PT</a>
   </div>
 </nav>
 
@@ -243,20 +239,20 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
     <figure class="portrait"><span class="ph"><img src="https://avatars.githubusercontent.com/u/148291412?v=4&amp;s=460" alt="Lucas Souza" width="460" height="460"></span></figure>
     <div class="wrap inner">
       <h1>
-        <span class="agent" data-text="> agents write the code."></span>
-        <span class="human">I make it <em>safe to ship.</em></span>
+        <span class="agent" data-text="> AI engineer at Fenox"></span>
+        <span class="human" data-i18n="heroH">I build software with <em>AI agents.</em></span>
       </h1>
-      <p class="lede">I'm Lucas, an AI engineer in Brazil. I put coding agents to work on real production software, and build what keeps them honest: quality gates, human approvals and fast pipelines.</p>
+      <p class="lede" data-i18n="lede">I'm Lucas, from São José dos Campos, Brazil. I use coding agents on production software and build the checks around them: quality gates, human approval before each deploy, and fast CI.</p>
     </div>
   </header>
 
   <section class="wrap" aria-label="Career">
     <div class="path">
       <div class="rail"><i></i></div>
-      <div class="stop lit" data-r><b>Support</b><span>2023 · tickets and users</span></div>
-      <div class="stop lit" data-r style="--d:.1s"><b>Trainee</b><span>2024 · first code in production</span></div>
-      <div class="stop lit" data-r style="--d:.2s"><b>Developer</b><span>2025 · .NET, SQL Server</span></div>
-      <div class="stop now" data-r style="--d:.3s"><b>AI Engineer</b><span>since April 2026, at Fenox</span></div>
+      <div class="stop lit" data-r><b data-i18n="c1">Support</b><span data-i18n="c1s">2023 · tickets and users</span></div>
+      <div class="stop lit" data-r style="--d:.1s"><b>Trainee</b><span data-i18n="c2s">2024 · first code in production</span></div>
+      <div class="stop lit" data-r style="--d:.2s"><b data-i18n="c3">Developer</b><span>2025 · .NET, SQL Server</span></div>
+      <div class="stop now" data-r style="--d:.3s"><b data-i18n="c4">AI Engineer</b><span data-i18n="c4s">since April 2026, at Fenox</span></div>
     </div>
   </section>
 
@@ -268,66 +264,101 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
       <path d="M0 220 C 300 170, 500 270, 800 210 S 1200 130, 1500 200 S 1800 250, 1900 190"/>
     </svg>
     <div class="ps-top">
-      <span class="sec"><b>Selected work</b> &nbsp;·&nbsp; <span class="count"></span></span>
-      <span class="user"><span class="av">L</span><span>LucasEdu07</span></span>
-      <span class="clock" aria-label="Local time in Brazil"></span>
+      <span class="sec"><b data-i18n="work">Selected work</b> &nbsp;·&nbsp; <span class="count"></span></span>
     </div>
     <div class="ps-row"><div class="ps-track" role="listbox" aria-label="Projects" tabindex="0"></div></div>
     <div class="ps-name" aria-live="polite"><h3></h3><p></p></div>
-    <div class="ps-start"><button type="button">Start</button></div>
+    <div class="ps-start"><button type="button" data-i18n="open">View screen</button></div>
     <div class="ps-info"></div>
-    <p class="ps-foot">← → to browse · Enter to start · real screens, client data blurred</p>
+    <p class="ps-foot" data-i18n="foot">Use ← → to browse. The screens are real, with client data blurred.</p>
   </section>
 
   <section class="wrap">
-    <div class="chapter"><h2 data-split>Also <em>built</em></h2></div>
+    <div class="chapter"><h2 data-split data-i18n="otherH">Other <em>projects</em></h2></div>
     <div class="list" data-r>
-      <div class="row"><b>Shared CI platform</b><span>Reusable GitHub Actions for the whole org on self-hosted runners. CI got about 55% faster.</span><span class="mono">Fenox</span></div>
-      <div class="row"><b>Agent memory</b><span>Checkpoints every turn, so an AI agent picks up where the last session stopped.</span><span class="mono">Fenox</span></div>
-      <a class="row" href="https://github.com/LucasEdu07/friday_agents"><b>friday_agents</b><span>Local AI agents with memory.</span><span class="mono">Python <span class="arr">↗</span></span></a>
-      <a class="row" href="https://github.com/LucasEdu07/StarFireCRM"><b>StarFireCRM</b><span>A small offline CRM for desktop.</span><span class="mono">C# <span class="arr">↗</span></span></a>
-      <a class="row" href="https://github.com/LucasEdu07/OBDIIApp"><b>OBDIIApp</b><span>Reads live car data over Bluetooth.</span><span class="mono">C# <span class="arr">↗</span></span></a>
+      <div class="row"><b data-i18n="ciN">Shared CI</b><span data-i18n="ciD">Reusable GitHub Actions workflows for the whole organization, on our own runners. CI got about 55% faster.</span><span class="mono">Fenox</span></div>
+      <div class="row"><b data-i18n="memN">Agent memory</b><span data-i18n="memD">Saves a checkpoint every turn, so the next AI session starts where the last one stopped.</span><span class="mono">Fenox</span></div>
+      <a class="row" href="https://github.com/LucasEdu07/friday_agents"><b>friday_agents</b><span data-i18n="fridayD">Local AI agents with memory.</span><span class="mono">Python <span class="arr">↗</span></span></a>
+      <a class="row" href="https://github.com/LucasEdu07/StarFireCRM"><b>StarFireCRM</b><span data-i18n="crmD">A small desktop CRM that works offline.</span><span class="mono">C# <span class="arr">↗</span></span></a>
+      <a class="row" href="https://github.com/LucasEdu07/OBDIIApp"><b>OBDIIApp</b><span data-i18n="obdD">Reads live data from the car over Bluetooth.</span><span class="mono">C# <span class="arr">↗</span></span></a>
     </div>
   </section>
 
   <section id="about" class="wrap">
-    <div class="chapter"><h2 data-split>About <em>me</em></h2></div>
+    <div class="chapter"><h2 data-split data-i18n="aboutH">About <em>me</em></h2></div>
     <div class="about">
-      <p data-r>I started at Fenox answering support tickets. Three years later I run <em>AI agents</em> across our production code. The part I care about most is the boring one: the checks that make sure what they write is right before anyone ships it.</p>
+      <p data-r data-i18n="aboutP">I joined Fenox in 2023, answering support tickets. Today I use <em>AI agents</em> on our production code, and most of my work is the checks that catch their mistakes before anything ships.</p>
       <ul class="roles" data-r style="--d:.15s">
-        <li>AI Engineer <span>2026 – now</span></li>
-        <li>Software Developer <span>2025 – 2026</span></li>
-        <li>Developer Trainee <span>2024 – 2025</span></li>
-        <li>Technical Support <span>2023 – 2024</span></li>
-        <li>IT Assistant, Santa Casa de Jacareí <span>2020 – 2022</span></li>
+        <li data-i18n="r1">AI Engineer <span>2026 – now</span></li>
+        <li data-i18n="r2">Software Developer <span>2025 – 2026</span></li>
+        <li data-i18n="r3">Developer Trainee <span>2024 – 2025</span></li>
+        <li data-i18n="r4">Technical Support <span>2023 – 2024</span></li>
+        <li data-i18n="r5">IT Assistant, Santa Casa de Jacareí <span>2020 – 2022</span></li>
       </ul>
     </div>
     <div class="activity" data-r>
-      <p class="mono">My GitHub contributions over the last 12 months</p>
+      <p class="mono" data-i18n="gh">My GitHub contributions over the last 12 months</p>
       <picture>
         <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LucasEdu07/LucasEdu07/output/pacman-contribution-graph.svg">
-        <img src="https://raw.githubusercontent.com/LucasEdu07/LucasEdu07/output/pacman-contribution-graph-dark.svg" alt="Pac-Man eating my GitHub contribution graph" loading="lazy" width="1214" height="288">
+        <img src="https://raw.githubusercontent.com/LucasEdu07/LucasEdu07/output/pacman-contribution-graph-dark.svg" alt="Pac-Man eating my GitHub contribution graph" data-i18n-alt="ghAlt" loading="lazy" width="1214" height="288">
       </picture>
     </div>
   </section>
 
   <section id="contact" class="contact wrap">
-    <h2 data-split>Let's ship <em>something.</em></h2>
-    <p data-r>Open to remote roles and good conversations. Portuguese, English and some Spanish.</p>
+    <h2 data-split data-i18n="contactH">Get in <em>touch.</em></h2>
+    <p data-r data-i18n="contactP">I'm open to remote roles. I speak Portuguese and English, and some Spanish.</p>
     <div class="btns" data-r style="--d:.15s">
-      <a class="btn go" href="https://www.linkedin.com/in/lucas-souza-a67a52165/">Message me on LinkedIn</a>
+      <a class="btn go" href="https://www.linkedin.com/in/lucas-souza-a67a52165/" data-i18n="li">Message me on LinkedIn</a>
       <a class="btn" href="https://github.com/LucasEdu07">GitHub</a>
     </div>
   </section>
 </main>
 
-<footer class="wrap mono"><span>Lucas Souza, 2026</span><span>Handmade, no framework</span></footer>
+<footer class="wrap mono"><span>Lucas Souza, 2026</span><span data-i18n="made">HTML, CSS and JavaScript, no framework</span></footer>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  /* ---------- language: ?lang=pt|en, else saved choice, else browser ---------- */
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'pt' || q === 'en') try { localStorage.setItem('lang', q); } catch (e) {}
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const pt = (q || saved || (navigator.language || '').slice(0, 2)) === 'pt';
+  const PT = {
+    navWork: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
+    heroH: 'Faço software com <em>agentes de IA.</em>',
+    lede: 'Sou o Lucas, de São José dos Campos. Uso agentes de código em software de produção e construo as verificações em volta deles: portões de qualidade, aprovação humana antes de cada deploy e CI rápido.',
+    c1: 'Suporte', c1s: '2023 · chamados e usuários', c2s: '2024 · primeiro código em produção',
+    c3: 'Desenvolvedor', c4: 'Engenheiro de IA', c4s: 'desde abril de 2026, na Fenox',
+    work: 'Projetos', open: 'Ver tela', foot: 'Use ← → para navegar. As telas são reais, com os dados de clientes borrados.',
+    otherH: 'Outros <em>projetos</em>',
+    ciN: 'CI compartilhado', ciD: 'Workflows reutilizáveis de GitHub Actions para a organização inteira, em runners próprios. O CI ficou cerca de 55% mais rápido.',
+    memN: 'Memória dos agentes', memD: 'Salva um checkpoint a cada turno, e a próxima sessão de IA começa de onde a anterior parou.',
+    fridayD: 'Agentes de IA locais, com memória.', crmD: 'Um CRM pequeno para desktop, que funciona offline.', obdD: 'Lê dados do carro em tempo real via Bluetooth.',
+    aboutH: 'Sobre <em>mim</em>',
+    aboutP: 'Entrei na Fenox em 2023, atendendo chamados de suporte. Hoje uso <em>agentes de IA</em> no nosso código de produção, e a maior parte do meu trabalho são as verificações que pegam os erros deles antes de qualquer coisa ir para produção.',
+    r1: 'Engenheiro de IA <span>2026 – hoje</span>', r2: 'Desenvolvedor de Software <span>2025 – 2026</span>', r3: 'Trainee de Desenvolvimento <span>2024 – 2025</span>',
+    r4: 'Suporte Técnico <span>2023 – 2024</span>', r5: 'Assistente de TI, Santa Casa de Jacareí <span>2020 – 2022</span>',
+    gh: 'Minhas contribuições no GitHub nos últimos 12 meses', ghAlt: 'Pac-Man comendo meu gráfico de contribuições do GitHub',
+    contactH: 'Vamos <em>conversar.</em>', contactP: 'Estou aberto a vagas remotas. Falo português e inglês, e um pouco de espanhol.',
+    li: 'Falar no LinkedIn', made: 'HTML, CSS e JavaScript, sem framework',
+  };
+  if (pt) {
+    document.documentElement.lang = 'pt-BR';
+    document.title = 'Lucas Souza · Engenheiro de IA';
+    $('meta[name=description]').content = 'Lucas Souza, engenheiro de IA em São José dos Campos. Uso agentes de código em software de produção e construo as verificações em volta deles.';
+    $$('[data-i18n]').forEach(el => { const v = PT[el.dataset.i18n]; if (v) el.innerHTML = v; });
+    $$('[data-i18n-alt]').forEach(el => el.alt = PT[el.dataset.i18nAlt]);
+    $('.agent').dataset.text = '> engenheiro de IA na Fenox';
+    const sw = $('nav a.lang'); sw.textContent = 'EN'; sw.href = '?lang=en'; sw.hreflang = 'en'; sw.lang = 'en';
+  }
+  const L = pt
+    ? { projects: 'projetos', shot: 'Tela', blur: 'dados internos borrados', what: 'O que é', stack: 'Tecnologias', screen: 'tela', list: 'Projetos' }
+    : { projects: 'projects', shot: 'Screenshot', blur: 'internal data blurred', what: 'What it is', stack: 'Built with', screen: 'screen', list: 'Projects' };
 
   /* ---------- split titles into words (keeps <em>) ---------- */
   $$('[data-split]').forEach(h => {
@@ -365,33 +396,49 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
   });
 
   /* ---------- console home (projects) ---------- */
+  /* each project: en / pt text; st is the kind of project, not a status */
   const P = [
-    { name: 'Elenchos', tint: '#3fb950', st: 'Healthy', img: 'elenchos-gates', hook: 'Our own code quality platform, no SonarQube server.',
-      desc: 'It reads SARIF from any linter, grades every repo from A to E, blocks merges that make new code worse and comments the findings on the pull request.',
-      stack: ['Python', 'SARIF', 'PostgreSQL', 'GitHub Actions'], role: 'Built end to end' },
-    { name: 'TimeClock', tint: '#2dd4bf', st: 'In production', img: 'timeclock', phone: true, hook: 'The Android app employees use to clock in.',
-      desc: 'Shift, breaks and hours at a glance, plus facial enrollment built with LGPD in mind: anyone can delete their face data with one button.',
-      stack: ['Kotlin', 'Jetpack Compose', 'Android'], role: 'Most of the commits' },
-    { name: 'Deploy gate', tint: '#7c86ff', st: 'In production', img: 'docs-board', blur: true, hook: 'Merging to main doesn’t deploy. A person does.',
-      desc: 'Green CI posts an approval card in Discord, and only allowlisted people can ship. The same bot runs our documents board, with deadlines and history.',
-      stack: ['Node.js', 'Discord API', 'GitHub Actions'], role: 'Built end to end' },
-    { name: 'lexIA', tint: '#e3b341', st: 'In production', img: 'portal', blur: true, hook: 'Engineering and legal, in one place.',
-      desc: 'Our lawyer gets every technical question, document and decision here instead of on WhatsApp, with deadlines and a full audit trail.',
-      stack: ['JavaScript', 'Python', 'Nunjucks'], role: 'Built end to end' },
-    { name: 'Fenox Coworking', tint: '#4f8dfd', st: 'In production', img: 'coworking', hook: 'Rooms, plans and invoices for a coworking space.',
-      desc: 'The public site and the member app: booking, contracts and Pix checkout. It became the base of a design system for Fenox web products.',
-      stack: ['TypeScript', 'PostgreSQL', 'Pix'], role: 'Most of the commits' },
-    { name: 'Ombudsman', tint: '#ff5a64', st: 'In production', img: 'ouvidoria', blur: true, hook: 'Complaints and billing for vehicle inspection companies.',
-      desc: 'People file complaints, companies answer them, and plans are billed by Pix or boleto.',
-      stack: ['TypeScript', 'Java', 'PostgreSQL'], role: 'Contributor' },
-    { name: 'Terminal Cockpit', tint: '#8fb3ff', st: 'Running', img: 'cockpit', hook: 'One terminal tab per project, back after every reboot.',
-      desc: 'It saves each project’s tab, color and layout, restores them at logon, and shows what each AI session costs.',
-      stack: ['C#', 'WinForms', 'HLSL'], role: 'Built it' },
-  ];
+    { name: 'Elenchos', tint: '#3fb950', img: 'elenchos-gates', stack: ['Python', 'SARIF', 'PostgreSQL', 'GitHub Actions'],
+      en: { st: 'Code quality', role: 'Built end to end', hook: 'A code quality platform we run ourselves, in place of SonarQube.',
+        desc: 'It reads SARIF reports from any linter, gives each repository a grade from A to E and comments the findings on the pull request. A merge is blocked when new code lowers the grade.' },
+      pt: { st: 'Qualidade de código', role: 'Construí do início ao fim', hook: 'Plataforma própria de qualidade de código, no lugar do SonarQube.',
+        desc: 'Lê relatórios SARIF de qualquer linter, dá a cada repositório uma nota de A a E e comenta os problemas na pull request. O merge fica bloqueado quando o código novo baixa a nota.' } },
+    { name: 'TimeClock', tint: '#2dd4bf', img: 'timeclock', phone: true, stack: ['Kotlin', 'Jetpack Compose', 'Android'],
+      en: { st: 'Android app', role: 'Most of the commits', hook: 'The Android app employees use to clock in and out.',
+        desc: 'It shows the shift, breaks and hours worked. It also has face enrollment, and each employee can delete their own face data from the app, as LGPD requires.' },
+      pt: { st: 'App Android', role: 'A maior parte dos commits', hook: 'O app Android que os funcionários usam para bater o ponto.',
+        desc: 'Mostra a jornada, os intervalos e as horas trabalhadas. Tem cadastro facial, e cada funcionário pode apagar os próprios dados de rosto pelo app, como pede a LGPD.' } },
+    { name: 'Deploy gate', tint: '#7c86ff', img: 'docs-board', blur: true, stack: ['Node.js', 'Discord API', 'GitHub Actions'],
+      en: { st: 'Deploy approval', role: 'Built end to end', hook: 'Production deploys are approved by a person, in Discord.',
+        desc: 'When CI passes on main, a bot posts a card with Approve and Reject buttons, and only people on an allowlist can approve. The same bot runs our documents board, with deadlines and history.' },
+      pt: { name: 'Portão de deploy', st: 'Aprovação de deploy', role: 'Construí do início ao fim', hook: 'Deploy em produção só sai com a aprovação de uma pessoa, pelo Discord.',
+        desc: 'Quando o CI passa na main, um bot posta um card com os botões Aprovar e Recusar, e só quem está na lista de aprovadores pode liberar. O mesmo bot cuida do quadro de documentos, com prazos e histórico.' } },
+    { name: 'lexIA', tint: '#e3b341', img: 'portal', blur: true, stack: ['JavaScript', 'Python', 'Nunjucks'],
+      en: { st: 'Legal portal', role: 'Built end to end', hook: 'A portal between the engineering and legal teams.',
+        desc: 'Technical questions, documents and decisions for our lawyer go through here instead of WhatsApp. Each item has a deadline and a record of who did what.' },
+      pt: { st: 'Portal jurídico', role: 'Construí do início ao fim', hook: 'Portal entre a engenharia e o jurídico.',
+        desc: 'Perguntas técnicas, documentos e decisões para a nossa advogada passam por aqui, e não pelo WhatsApp. Cada item tem prazo e o registro de quem fez o quê.' } },
+    { name: 'Fenox Coworking', tint: '#4f8dfd', img: 'coworking', stack: ['TypeScript', 'PostgreSQL', 'Pix'],
+      en: { st: 'Website and app', role: 'Most of the commits', hook: 'Website and member app for a coworking space.',
+        desc: 'Room booking, plans, contracts and payment by Pix. Its components became the starting point of the design system for Fenox web products.' },
+      pt: { st: 'Site e app', role: 'A maior parte dos commits', hook: 'Site e app de membros de um coworking.',
+        desc: 'Reserva de salas, planos, contratos e pagamento por Pix. Os componentes dele viraram a base do design system dos produtos web da Fenox.' } },
+    { name: 'Ombudsman', tint: '#ff5a64', img: 'ouvidoria', blur: true, stack: ['TypeScript', 'Java', 'PostgreSQL'],
+      en: { st: 'Web platform', role: 'Contributor', hook: 'Complaints and billing for vehicle inspection companies.',
+        desc: 'People file complaints, companies answer them, and plans are billed by Pix or boleto.' },
+      pt: { name: 'Ouvidoria', st: 'Plataforma web', role: 'Contribuí', hook: 'Ouvidoria e cobrança para empresas de vistoria veicular.',
+        desc: 'O cidadão registra a reclamação, a empresa responde, e os planos são cobrados por Pix ou boleto.' } },
+    { name: 'Terminal Cockpit', tint: '#8fb3ff', img: 'cockpit', stack: ['C#', 'WinForms', 'HLSL'],
+      en: { st: 'Desktop tool', role: 'Built end to end', hook: 'Opens one terminal tab per project after every reboot.',
+        desc: 'It saves each project’s tab, color and layout, restores them at logon and shows how much each AI session costs.' },
+      pt: { st: 'Ferramenta desktop', role: 'Construí do início ao fim', hook: 'Abre uma aba de terminal por projeto depois de cada reinício.',
+        desc: 'Guarda a aba, a cor e o layout de cada projeto, restaura tudo no logon e mostra quanto custa cada sessão de IA.' } },
+  ].map(p => ({ ...p, ...p[pt ? 'pt' : 'en'] }));
   const lib = $('.ps'), track = $('.ps-track'), info = $('.ps-info'), bgs = $$('.ps-bg i');
   const nameH = $('.ps-name h3'), nameP = $('.ps-name p'), startBtn = $('.ps-start button');
   const url = p => `assets/${p.img}.webp`;
-  $('.count', lib).textContent = `${P.length} projects`;
+  $('.count', lib).textContent = `${P.length} ${L.projects}`;
+  track.setAttribute('aria-label', L.list);
   track.innerHTML = P.map((p, i) => `<div class="ps-tile" role="option" id="ps-${i}" aria-label="${p.name}" style="background-image:url(${url(p)})"></div>`).join('');
   const tiles = $$('.ps-tile', track);
   const small = () => tiles[0].getBoundingClientRect().width === 0 ? 140 : (matchMedia('(max-width: 760px)').matches ? 92 : 140);
@@ -405,9 +452,9 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
     lib.style.setProperty('--tint', p.tint);
     bgOn = 1 - bgOn; bgs[bgOn].style.backgroundImage = `url(${url(p)})`; bgs[bgOn].classList.add('on'); bgs[1 - bgOn].classList.remove('on');
     nameH.textContent = p.name; nameP.textContent = p.st;
-    info.innerHTML = `<a class="ps-card shot${p.phone ? ' phone' : ''}" href="${url(p)}" target="_blank" rel="noopener"><img src="${url(p)}" alt="${p.name} screen"><span class="lb">Screenshot</span>${p.blur ? '<span class="blur">internal data blurred</span>' : ''}</a>
-      <div class="ps-card"><span class="lb">About this project</span><p class="hook">${p.hook}</p><p class="desc">${p.desc}</p></div>
-      <div class="ps-card"><span class="lb">Built with</span><ul>${p.stack.map(x => `<li>${x}</li>`).join('')}</ul><p class="role">${p.role}</p></div>`;
+    info.innerHTML = `<a class="ps-card shot${p.phone ? ' phone' : ''}" href="${url(p)}" target="_blank" rel="noopener"><img src="${url(p)}" alt="${p.name}, ${L.screen}"><span class="lb">${L.shot}</span>${p.blur ? `<span class="blur">${L.blur}</span>` : ''}</a>
+      <div class="ps-card"><span class="lb">${L.what}</span><p class="hook">${p.hook}</p><p class="desc">${p.desc}</p></div>
+      <div class="ps-card"><span class="lb">${L.stack}</span><ul>${p.stack.map(x => `<li>${x}</li>`).join('')}</ul><p class="role">${p.role}</p></div>`;
   };
   tiles.forEach((t, i) => t.addEventListener('click', () => i === cur ? open() : show(i)));
   startBtn.addEventListener('click', open);
@@ -423,9 +470,6 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') keys(e);
   });
   addEventListener('resize', () => { track.style.transform = `translateX(${-cur * (small() + 12)}px)`; });
-  const clock = $('.clock', lib);
-  const tickClock = () => clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date());
-  tickClock(); setInterval(tickClock, 20000);
   show(0);
 
   /* ---------- reveals ---------- */
