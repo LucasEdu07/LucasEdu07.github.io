@@ -108,7 +108,7 @@ h2 em { color: var(--agent); font-weight: 400; }
 .stop span { font-size: 15px; color: var(--mute); }
 
 /* console home (work) */
-.ps { position: relative; height: 100svh; min-height: 660px; margin-top: 140px; overflow: hidden; isolation: isolate; color: #fff;
+.ps { position: relative; height: 100svh; min-height: 820px; margin-top: 140px; overflow: hidden; isolation: isolate; color: #fff;
   font-family: 'Noto Sans', system-ui, sans-serif; font-weight: 300; letter-spacing: 0; background: #06163a; }
 .ps-bg { position: absolute; inset: 0; z-index: -3; }
 .ps-bg i { position: absolute; inset: -6%; background-size: cover; background-position: 50% 20%; filter: blur(26px) saturate(1.15) brightness(.7); opacity: 0; transform: scale(1.08); transition: opacity 1s ease, transform 8s ease-out; }
@@ -123,21 +123,22 @@ h2 em { color: var(--agent); font-weight: 400; }
 .ps-top { position: absolute; top: 30px; left: 6vw; right: 6vw; display: flex; align-items: center; gap: 18px; font-size: 15px; }
 .ps-top .sec { margin-right: auto; opacity: .85; }
 .ps-top .sec b { font-weight: 500; }
-.ps-row { position: absolute; top: 19%; left: calc(6vw - 14px); right: 0; padding: 14px; overflow: hidden; }
+.ps { --s: 116px; --b: 192px; }
+.ps-row { position: absolute; top: 14%; left: calc(6vw - 14px); right: 0; padding: 14px; overflow: hidden; }
 .ps-track { display: flex; align-items: flex-start; gap: 12px; transition: transform .5s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
-.ps-tile { position: relative; flex: none; width: 140px; height: 140px; border-radius: 3px; overflow: hidden; background: #0d2350 center 0 / cover no-repeat;
+.ps-tile { position: relative; flex: none; width: var(--s); height: var(--s); border-radius: 3px; overflow: hidden; background: #0d2350 center 0 / cover no-repeat;
   box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: width .4s cubic-bezier(.2,.8,.2,1), height .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s, opacity .3s; opacity: .92; }
-.ps-tile.on { width: 236px; height: 236px; opacity: 1; box-shadow: 0 0 0 3px rgba(255,255,255,.92), 0 14px 40px rgba(0,0,0,.55); }
+.ps-tile.on { width: var(--b); height: var(--b); opacity: 1; box-shadow: 0 0 0 3px rgba(255,255,255,.92), 0 14px 40px rgba(0,0,0,.55); }
 .ps-tile:not(.on):hover { opacity: 1; }
 .ps-tile.past { opacity: 0; pointer-events: none; }
-.ps-name { position: absolute; top: calc(19% + 14px + 140px + 26px); left: calc(6vw + 236px + 26px); right: 6vw; pointer-events: none; }
+.ps-name { position: absolute; top: calc(14% + 14px + var(--s) + 20px); left: calc(6vw + var(--b) + 26px); right: 6vw; pointer-events: none; }
 .ps-name h3 { font: 300 clamp(26px, 2.6vw, 36px)/1.15 'Noto Sans', sans-serif; letter-spacing: 0; }
 .ps-name p { font-size: 15px; opacity: .72; margin-top: 4px; display: flex; align-items: center; gap: 8px; }
 .ps-name p::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 10px var(--tint); }
-.ps-start { position: absolute; top: calc(19% + 14px + 236px + 16px); left: 6vw; width: 236px; text-align: center; font-size: 16px; font-weight: 400; }
+.ps-start { position: absolute; top: calc(14% + 14px + var(--b) + 12px); left: 6vw; width: var(--b); text-align: center; font-size: 16px; font-weight: 400; }
 .ps-start button { padding: 4px 18px; border-radius: 3px; transition: background .2s; }
 .ps-start button:hover, .ps-start button:focus-visible { background: rgba(255,255,255,.12); }
-.ps-info { position: absolute; left: 6vw; right: 6vw; top: calc(19% + 14px + 236px + 72px); bottom: 5vh; display: grid; grid-template-columns: 1.5fr 1.1fr .8fr; gap: 14px; }
+.ps-info { position: absolute; left: 6vw; right: 6vw; top: calc(14% + 14px + var(--b) + 58px); bottom: 5vh; display: grid; grid-template-columns: 1.3fr 1.35fr .95fr; gap: 14px; }
 .ps-card { position: relative; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.075); backdrop-filter: blur(14px); padding: 20px 22px;
   animation: psIn .55s cubic-bezier(.2,.8,.2,1) both; min-height: 0; }
 .ps-card:nth-child(2) { animation-delay: .06s; } .ps-card:nth-child(3) { animation-delay: .12s; }
@@ -149,11 +150,29 @@ h2 em { color: var(--agent); font-weight: 400; }
 .ps-card.shot .lb { position: absolute; left: 14px; bottom: 12px; margin: 0; opacity: 1; font-size: 13px; background: rgba(0,0,0,.55); padding: 4px 10px; border-radius: 3px; }
 .ps-card.shot .blur { position: absolute; right: 12px; top: 12px; font-size: 12px; color: #ffd28a; background: rgba(0,0,0,.6); padding: 3px 9px; border-radius: 3px; }
 .ps-card.phone img { object-fit: contain; object-position: 50% 0; background: #0b1416; }
-.ps-card .hook { font-size: 19px; font-weight: 400; line-height: 1.35; }
-.ps-card .desc { font-size: 15px; line-height: 1.55; opacity: .78; margin-top: 10px; }
-.ps-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 15px; }
-.ps-card ul li { opacity: .9; }
-.ps-card .role { position: absolute; left: 22px; right: 22px; bottom: 18px; font-size: 14px; opacity: .65; }
+.ps-card { overflow: auto; scrollbar-width: thin; }
+.ps-card .lb:not(:first-child) { margin-top: 16px; }
+.ps-card .prob { font-size: 15px; line-height: 1.5; }
+.ps-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ps-card ul.did li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.45; opacity: .85; }
+.ps-card ul.did li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: currentColor; }
+.ps-card ul.res li { font-size: 17px; line-height: 1.35; font-weight: 400; }
+.ps-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-card .chips span { font-size: 12.5px; padding: 3px 8px; border-radius: 3px; background: rgba(255,255,255,.09); }
+.ps-card .role { margin-top: 16px; font-size: 13.5px; opacity: .65; }
+.ps-card .links { display: flex; gap: 16px; margin-top: 8px; font-size: 14px; }
+.ps-card .links a { text-decoration: underline; text-underline-offset: 3px; }
+.ps-card.viz .bar { margin-bottom: 16px; } .ps-card.viz .bar p { font-size: 14px; margin-bottom: 6px; }
+.ps-card.viz .tr { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.ps-card.viz .tr i { flex: none; height: 12px; background: rgba(255,255,255,.28); border-radius: 2px; }
+.ps-card.viz .tr.now i { background: var(--tint); }
+.ps-card.viz .tr span { font-size: 12.5px; white-space: nowrap; opacity: .85; }
+.ps-card.viz .tr.now span { opacity: 1; font-weight: 500; }
+.ps-card.viz .stat { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.ps-card.viz .stat b { flex: none; min-width: 110px; font-weight: 300; font-size: 30px; color: var(--tint); font-variant-numeric: tabular-nums; }
+.ps-card.viz .stat span { font-size: 14px; opacity: .85; }
+.ps-tile.viz { display: grid; place-items: center; background: linear-gradient(150deg, color-mix(in srgb, var(--t) 38%, #0d2350), #0a1a3d); }
+.ps-tile.viz span { font-weight: 300; font-size: 28px; transition: font-size .4s; } .ps-tile.viz.on span { font-size: 46px; }
 .ps-foot { position: absolute; right: 6vw; bottom: 1.6vh; font-size: 12px; opacity: .5; }
 @media (max-width: 760px) {
   .ps { height: auto; min-height: 0; padding: 84px 0 40px; margin-top: 100px; }
@@ -164,7 +183,7 @@ h2 em { color: var(--agent); font-weight: 400; }
   .ps-start { position: relative; top: 0; left: 20px; width: auto; text-align: left; margin-top: 12px; }
   .ps-start button { padding-left: 0; }
   .ps-info { position: relative; inset: auto; margin: 20px 20px 0; grid-template-columns: 1fr; }
-  .ps-card.shot { aspect-ratio: 16 / 10; } .ps-card { padding-bottom: 22px; } .ps-card .role { position: static; margin-top: 14px; }
+  .ps-card.shot { aspect-ratio: 16 / 10; } .ps-card { padding-bottom: 22px; } .ps-card { overflow: visible; }
   .ps-foot { position: static; margin: 18px 20px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ps-waves path, .ps-card { animation: none; } }
@@ -264,7 +283,7 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
       <path d="M0 220 C 300 170, 500 270, 800 210 S 1200 130, 1500 200 S 1800 250, 1900 190"/>
     </svg>
     <div class="ps-top">
-      <span class="sec"><b data-i18n="work">Selected work</b> &nbsp;·&nbsp; <span class="count"></span></span>
+      <span class="sec"><b data-i18n="work">Case studies</b> &nbsp;·&nbsp; <span class="count"></span></span>
     </div>
     <div class="ps-row"><div class="ps-track" role="listbox" aria-label="Projects" tabindex="0"></div></div>
     <div class="ps-name" aria-live="polite"><h3></h3><p></p></div>
@@ -276,24 +295,26 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
   <section class="wrap">
     <div class="chapter"><h2 data-split data-i18n="otherH">Other <em>projects</em></h2></div>
     <div class="list" data-r>
-      <div class="row"><b data-i18n="ciN">Shared CI</b><span data-i18n="ciD">Reusable GitHub Actions workflows for the whole organization, on our own runners. CI got about 55% faster.</span><span class="mono">GitHub Actions</span></div>
-      <div class="row"><b data-i18n="memN">Agent memory</b><span data-i18n="memD">Saves a checkpoint every turn, so the next AI session starts where the last one stopped.</span><span class="mono">Python</span></div>
-      <a class="row" href="https://github.com/LucasEdu07/friday_agents"><b>friday_agents</b><span data-i18n="fridayD">Local AI agents with memory.</span><span class="mono">Python <span class="arr">↗</span></span></a>
-      <a class="row" href="https://github.com/LucasEdu07/StarFireCRM"><b>StarFireCRM</b><span data-i18n="crmD">A small desktop CRM that works offline.</span><span class="mono">C# <span class="arr">↗</span></span></a>
-      <a class="row" href="https://github.com/LucasEdu07/OBDIIApp"><b>OBDIIApp</b><span data-i18n="obdD">Reads live data from the car over Bluetooth.</span><span class="mono">C# <span class="arr">↗</span></span></a>
+      <div class="row"><b data-i18n="totN">TimeClock Totem</b><span data-i18n="totD">Clock-in kiosk on a wall tablet, with PIN and face: specification, domain in plain Kotlin and the device API contract. In progress.</span><span class="mono">Kotlin</span></div>
+      <div class="row"><b data-i18n="nfseN">NFS-e API infrastructure</b><span data-i18n="nfseD">Production infrastructure for an invoicing API, prepared for go-live: encrypted disk (LUKS with Clevis and Tang), PostgreSQL 18 with TLS and login through Keycloak.</span><span class="mono">Linux</span></div>
+      <div class="row"><b data-i18n="vistN">Vehicle inspection systems</b><span data-i18n="vistD">2024 to 2026: ASP.NET systems (MVC, Web Forms, Blazor) on SQL Server, integrated with DETRAN.</span><span class="mono">.NET</span></div>
+      <a class="row" href="https://github.com/LucasEdu07/friday_agents"><b>friday_agents</b><span data-i18n="fridayD">Multi-tenant FastAPI services: an API key per client, rate limits per route, request logs and CI.</span><span class="mono">Python <span class="arr">↗</span></span></a>
+      <a class="row" href="https://github.com/LucasEdu07/ManagementWizard"><b>Management Wizard</b><span data-i18n="wizD">2024, in support: a tray app that turned manual chores into one click (hosts file, DNS, IIS and the server IP).</span><span class="mono">C# <span class="arr">↗</span></span></a>
+      <a class="row" href="https://github.com/LucasEdu07/OBDIIApp"><b>OBDIIApp</b><span data-i18n="obdD">2024: connects to a car’s OBD-II adapter over Bluetooth and requests the VIN.</span><span class="mono">C# <span class="arr">↗</span></span></a>
+      <a class="row" href="https://github.com/LucasEdu07/SistemaCadastroV2"><b data-i18n="cadN">Vehicle registry</b><span data-i18n="cadD">2024: one of my first web systems, in ASP.NET MVC and SQL Server.</span><span class="mono">C# <span class="arr">↗</span></span></a>
     </div>
   </section>
 
   <section id="about" class="wrap">
     <div class="chapter"><h2 data-split data-i18n="aboutH">About <em>me</em></h2></div>
     <div class="about">
-      <p data-r data-i18n="aboutP">I started in 2023, answering support tickets. Today I use <em>AI agents</em> on our production code, and most of my work is the checks that catch their mistakes before anything ships.</p>
+      <p data-r data-i18n="aboutP">I came into software in 2023, answering support tickets. Today I use <em>AI agents</em> on production code, and most of my work is the checks that catch their mistakes before anything ships.</p>
       <ul class="roles" data-r style="--d:.15s">
         <li data-i18n="r1">AI Engineer <span>2026 – now</span></li>
         <li data-i18n="r2">Software Developer <span>2025 – 2026</span></li>
         <li data-i18n="r3">Developer Trainee <span>2024 – 2025</span></li>
         <li data-i18n="r4">Technical Support <span>2023 – 2024</span></li>
-        <li data-i18n="r5">IT Assistant, Santa Casa de Jacareí <span>2020 – 2022</span></li>
+        <li data-i18n="r5">IT Intern and Assistant, Santa Casa de Jacareí <span>2020 – 2022</span></li>
       </ul>
     </div>
     <div class="activity" data-r>
@@ -334,15 +355,19 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
     lede: 'Sou o Lucas, de São José dos Campos. Uso agentes de código em software de produção e construo as verificações em volta deles: portões de qualidade, aprovação humana antes de cada deploy e CI rápido.',
     c1: 'Suporte', c1s: '2023 · chamados e usuários', c2s: '2024 · primeiro código em produção',
     c3: 'Desenvolvedor', c4: 'Engenheiro de IA', c4s: 'desde abril de 2026',
-    work: 'Projetos', open: 'Ver tela', foot: 'Use ← → para navegar. As telas são reais, com os dados de clientes borrados.',
+    work: 'Casos', open: 'Ver tela', foot: 'Use ← → para navegar. As telas são reais, com os dados de clientes borrados.',
     otherH: 'Outros <em>projetos</em>',
-    ciN: 'CI compartilhado', ciD: 'Workflows reutilizáveis de GitHub Actions para a organização inteira, em runners próprios. O CI ficou cerca de 55% mais rápido.',
-    memN: 'Memória dos agentes', memD: 'Salva um checkpoint a cada turno, e a próxima sessão de IA começa de onde a anterior parou.',
-    fridayD: 'Agentes de IA locais, com memória.', crmD: 'Um CRM pequeno para desktop, que funciona offline.', obdD: 'Lê dados do carro em tempo real via Bluetooth.',
+    totN: 'Totem do TimeClock', totD: 'Ponto em tablet de parede, com PIN e rosto: especificação, domínio em Kotlin puro e o contrato da API do aparelho. Em construção.',
+    nfseN: 'Infra da API de NFS-e', nfseD: 'Infra de produção para uma API de nota fiscal, preparada para o go-live: disco criptografado (LUKS com Clevis e Tang), PostgreSQL 18 com TLS e login pelo Keycloak.',
+    vistN: 'Sistemas de vistoria veicular', vistD: '2024 a 2026: sistemas ASP.NET (MVC, Web Forms, Blazor) em SQL Server, integrados ao DETRAN.',
+    fridayD: 'Serviços FastAPI multi-tenant: chave de API por cliente, limite de requisições por rota, logs de requisição e CI.',
+    wizD: '2024, no suporte: um app de bandeja que transformou tarefas manuais em um clique (arquivo hosts, DNS, IIS e IP do servidor).',
+    obdD: '2024: conecta ao adaptador OBD-II do carro por Bluetooth e pede o VIN.',
+    cadN: 'Cadastro de veículos', cadD: '2024: um dos meus primeiros sistemas web, em ASP.NET MVC e SQL Server.',
     aboutH: 'Sobre <em>mim</em>',
-    aboutP: 'Comecei em 2023, atendendo chamados de suporte. Hoje uso <em>agentes de IA</em> no nosso código de produção, e a maior parte do meu trabalho são as verificações que pegam os erros deles antes de qualquer coisa ir para produção.',
+    aboutP: 'Cheguei ao software em 2023, atendendo chamados de suporte. Hoje uso <em>agentes de IA</em> em código de produção, e a maior parte do meu trabalho são as verificações que pegam os erros deles antes de qualquer coisa ir para produção.',
     r1: 'Engenheiro de IA <span>2026 – hoje</span>', r2: 'Desenvolvedor de Software <span>2025 – 2026</span>', r3: 'Trainee de Desenvolvimento <span>2024 – 2025</span>',
-    r4: 'Suporte Técnico <span>2023 – 2024</span>', r5: 'Assistente de TI, Santa Casa de Jacareí <span>2020 – 2022</span>',
+    r4: 'Suporte Técnico <span>2023 – 2024</span>', r5: 'Estagiário e Assistente de TI, Santa Casa de Jacareí <span>2020 – 2022</span>',
     gh: 'Minhas contribuições no GitHub nos últimos 12 meses', ghAlt: 'Pac-Man comendo meu gráfico de contribuições do GitHub',
     contactH: 'Vamos <em>conversar.</em>', contactP: 'Estou aberto a vagas remotas. Falo português e inglês, e um pouco de espanhol.',
     li: 'Falar no LinkedIn', made: 'HTML, CSS e JavaScript, sem framework',
@@ -357,8 +382,8 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
     const sw = $('nav a.lang'); sw.textContent = 'EN'; sw.href = '?lang=en'; sw.hreflang = 'en'; sw.lang = 'en';
   }
   const L = pt
-    ? { projects: 'projetos', shot: 'Tela', blur: 'dados internos borrados', what: 'O que é', stack: 'Tecnologias', screen: 'tela', list: 'Projetos' }
-    : { projects: 'projects', shot: 'Screenshot', blur: 'internal data blurred', what: 'What it is', stack: 'Built with', screen: 'screen', list: 'Projects' };
+    ? { projects: 'casos', shot: 'Tela', blur: 'dados internos borrados', prob: 'Problema', did: 'O que fiz', res: 'Resultado', stack: 'Tecnologias', screen: 'tela', list: 'Casos', open: 'Ver tela', code: 'Ver código', site: 'Ver site', before: 'antes', after: 'depois', meas: 'Medido' }
+    : { projects: 'cases', shot: 'Screenshot', blur: 'internal data blurred', prob: 'Problem', did: 'What I did', res: 'Result', stack: 'Built with', screen: 'screen', list: 'Cases', open: 'View screen', code: 'View code', site: 'View site', before: 'before', after: 'after', meas: 'Measured' };
 
   /* ---------- split titles into words (keeps <em>) ---------- */
   $$('[data-split]').forEach(h => {
@@ -396,65 +421,249 @@ footer { padding: 40px 0 48px; border-top: 1px solid var(--line); display: flex;
   });
 
   /* ---------- console home (projects) ---------- */
-  /* each project: en / pt text; st is the kind of project, not a status */
+  /* each case: problem, what I did, result. Numbers only where measured. st = kind of project + year */
   const P = [
-    { name: 'Elenchos', tint: '#3fb950', img: 'elenchos-gates', stack: ['Python', 'SARIF', 'PostgreSQL', 'GitHub Actions'],
-      en: { st: 'Code quality', role: 'Built end to end', hook: 'A code quality platform we run ourselves, in place of SonarQube.',
-        desc: 'It reads SARIF reports from any linter, gives each repository a grade from A to E and comments the findings on the pull request. A merge is blocked when new code lowers the grade.' },
-      pt: { st: 'Qualidade de código', role: 'Construí do início ao fim', hook: 'Plataforma própria de qualidade de código, no lugar do SonarQube.',
-        desc: 'Lê relatórios SARIF de qualquer linter, dá a cada repositório uma nota de A a E e comenta os problemas na pull request. O merge fica bloqueado quando o código novo baixa a nota.' } },
-    { name: 'TimeClock', tint: '#2dd4bf', img: 'timeclock', phone: true, stack: ['Kotlin', 'Jetpack Compose', 'Android'],
-      en: { st: 'Android app', role: 'Most of the commits', hook: 'The Android app employees use to clock in and out.',
-        desc: 'It shows the shift, breaks and hours worked. It also has face enrollment, and each employee can delete their own face data from the app, as LGPD requires.' },
-      pt: { st: 'App Android', role: 'A maior parte dos commits', hook: 'O app Android que os funcionários usam para bater o ponto.',
-        desc: 'Mostra a jornada, os intervalos e as horas trabalhadas. Tem cadastro facial, e cada funcionário pode apagar os próprios dados de rosto pelo app, como pede a LGPD.' } },
-    { name: 'Deploy gate', tint: '#7c86ff', img: 'docs-board', blur: true, stack: ['Node.js', 'Discord API', 'GitHub Actions'],
-      en: { st: 'Deploy approval', role: 'Built end to end', hook: 'Production deploys are approved by a person, in Discord.',
-        desc: 'When CI passes on main, a bot posts a card with Approve and Reject buttons, and only people on an allowlist can approve. The same bot runs our documents board, with deadlines and history.' },
-      pt: { name: 'Portão de deploy', st: 'Aprovação de deploy', role: 'Construí do início ao fim', hook: 'Deploy em produção só sai com a aprovação de uma pessoa, pelo Discord.',
-        desc: 'Quando o CI passa na main, um bot posta um card com os botões Aprovar e Recusar, e só quem está na lista de aprovadores pode liberar. O mesmo bot cuida do quadro de documentos, com prazos e histórico.' } },
-    { name: 'lexIA', tint: '#e3b341', img: 'portal', blur: true, stack: ['JavaScript', 'Python', 'Nunjucks'],
-      en: { st: 'Legal portal', role: 'Built end to end', hook: 'A portal between the engineering and legal teams.',
-        desc: 'Technical questions, documents and decisions for our lawyer go through here instead of WhatsApp. Each item has a deadline and a record of who did what.' },
-      pt: { st: 'Portal jurídico', role: 'Construí do início ao fim', hook: 'Portal entre a engenharia e o jurídico.',
-        desc: 'Perguntas técnicas, documentos e decisões para a nossa advogada passam por aqui, e não pelo WhatsApp. Cada item tem prazo e o registro de quem fez o quê.' } },
-    { name: 'Coworking', tint: '#4f8dfd', img: 'coworking', stack: ['TypeScript', 'PostgreSQL', 'Pix'],
-      en: { st: 'Website and app', role: 'Most of the commits', hook: 'Website and member app for a coworking space.',
-        desc: 'Room booking, plans, contracts and payment by Pix. Its components became the starting point of a design system for other web products.' },
-      pt: { st: 'Site e app', role: 'A maior parte dos commits', hook: 'Site e app de membros de um coworking.',
-        desc: 'Reserva de salas, planos, contratos e pagamento por Pix. Os componentes dele viraram a base de um design system para outros produtos web.' } },
-    { name: 'Ombudsman', tint: '#ff5a64', img: 'ouvidoria', blur: true, stack: ['TypeScript', 'Java', 'PostgreSQL'],
-      en: { st: 'Web platform', role: 'Contributor', hook: 'Complaints and billing for vehicle inspection companies.',
-        desc: 'People file complaints, companies answer them, and plans are billed by Pix or boleto.' },
-      pt: { name: 'Ouvidoria', st: 'Plataforma web', role: 'Contribuí', hook: 'Ouvidoria e cobrança para empresas de vistoria veicular.',
-        desc: 'O cidadão registra a reclamação, a empresa responde, e os planos são cobrados por Pix ou boleto.' } },
-    { name: 'Terminal Cockpit', tint: '#8fb3ff', img: 'cockpit', stack: ['C#', 'WinForms', 'HLSL'],
-      en: { st: 'Desktop tool', role: 'Built end to end', hook: 'Opens one terminal tab per project after every reboot.',
-        desc: 'It saves each project’s tab, color and layout, restores them at logon and shows how much each AI session costs.' },
-      pt: { st: 'Ferramenta desktop', role: 'Construí do início ao fim', hook: 'Abre uma aba de terminal por projeto depois de cada reinício.',
-        desc: 'Guarda a aba, a cor e o layout de cada projeto, restaura tudo no logon e mostra quanto custa cada sessão de IA.' } },
+    { name: 'TimeClock Web', tint: '#2dd4bf', img: 'timeclock-web', stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis', 'TypeScript'],
+      en: { st: 'HR and time tracking · 2026', role: '170 pull requests · one of the main contributors',
+        prob: 'HR teams have to close the timesheet, calculate overtime banks and collect signatures within Brazilian labor law, with an audit trail, for several companies in the same system.',
+        did: ['Time and overtime rules: recalculation that replaces instead of adding up, sick notes that respect a closed period, clock-ins with fake GPS flagged as inconsistent.',
+          'Employee signature with a stored initial: encrypted storage, stamp and hash on the PDF, and changing the initial requires MFA.',
+          'Privacy (LGPD): face data only with consent, versioned key rotation, and a database that refuses to rewrite a closed period.',
+          'Full redesign in December 2026: login, home page per role, tables that turn into cards on the phone.'],
+        res: ['In production, with deploys approved by a person', '8 CVEs closed and 29 database functions hardened'] },
+      pt: { st: 'RH e ponto eletrônico · 2026', role: '170 pull requests · um dos principais contribuidores',
+        prob: 'O RH precisa fechar o ponto, calcular o banco de horas e colher assinaturas dentro da CLT e da Portaria 671, com trilha de auditoria, para várias empresas no mesmo sistema.',
+        did: ['Regras de ponto e banco de horas: recálculo que substitui em vez de somar, atestado que respeita a competência fechada, batida com GPS falso marcada como inconsistência.',
+          'Assinatura do colaborador com rubrica guardada: armazenamento cifrado, carimbo e hash no PDF, e troca da rubrica só com MFA.',
+          'LGPD: dado facial só com consentimento, rotação de chave com versão, e banco que recusa reescrever um fechamento.',
+          'Redesign completo em dezembro de 2026: login, início por perfil, tabelas que viram cartões no celular.'],
+        res: ['Em produção, com deploy aprovado por uma pessoa', '8 CVEs fechadas e 29 funções do banco endurecidas'] } },
+
+    { name: 'TimeClock', tint: '#34d399', img: 'timeclock', phone: true, blur: true, stack: ['Kotlin', 'Jetpack Compose', 'Room', 'CameraX', 'ML Kit', 'TensorFlow Lite'],
+      en: { st: 'Android app · 2026', role: '430 of 527 pull requests',
+        prob: 'Employees clock in on their phone. The app has to prove it is really them, work without signal, never record a punch twice and never lose one.',
+        did: ['Face check with liveness: a still photo cannot clock in. Each person can delete their face data from the app.',
+          'Offline first: the punch is saved on the phone before anything is sent, with an idempotency key and background sync.',
+          'Own update channel for the APK, outside the Play Store. A release only ships after a recorded approval.',
+          'Build migrated to AGP 9, Kotlin 2.3 and KSP2.'],
+        res: ['Beta in the field (v1.2.0-beta)', '430 of the 527 pull requests in the repository'] },
+      pt: { st: 'App Android · 2026', role: '430 de 527 pull requests',
+        prob: 'O funcionário bate o ponto no celular. O app precisa provar que é a própria pessoa, funcionar sem sinal, nunca duplicar uma batida e nunca perder uma.',
+        did: ['Validação facial com prova de vida: foto parada não bate ponto. Cada pessoa pode apagar os próprios dados de rosto pelo app.',
+          'Offline primeiro: a batida é gravada no aparelho antes de qualquer envio, com chave de idempotência e sincronização em segundo plano.',
+          'Canal próprio de atualização do APK, fora da Play Store. A versão só sai depois de uma aprovação registrada.',
+          'Build migrado para AGP 9, Kotlin 2.3 e KSP2.'],
+        res: ['Em beta no campo (v1.2.0-beta)', '430 das 527 pull requests do repositório'] } },
+
+    { name: 'CI/CD', tint: '#7ee787', viz: 'bars', tile: '−58%', stack: ['GitHub Actions', 'Linux', 'systemd', 'Docker', 'Bash'],
+      bars: [{ a: 13.6, b: 5.7, en: ['Time per pull request', '13.6 min', '5.7 min'], pt: ['Tempo por pull request', '13,6 min', '5,7 min'] },
+        { a: 26.2, b: 6.5, en: ['Slowest 10% (p90)', '26.2 min', '6.5 min'], pt: ['10% mais lentos (p90)', '26,2 min', '6,5 min'] },
+        { a: 81, b: 57, en: ['Production server disk', '81%', '57%'], pt: ['Disco do servidor de produção', '81%', '57%'] }],
+      en: { st: 'CI/CD platform · 2026', role: 'Designed and built it',
+        prob: 'Only 4 of 23 repositories had CI. Builds ran on the production server and filled its disk to 81%, and on the other runner a pull request took 13.6 minutes.',
+        did: ['Reusable workflows for Node, .NET and Python, with actions pinned by SHA, secret scanning and automatic Dependabot merges for patch and minor updates.',
+          'Removed an npm cache that cost more than it saved, and moved the runner to an SSD.',
+          'Moved most CI jobs off production to a dedicated VM, with single-job ephemeral runners.',
+          'Found why CI kept failing: 137 leaked test containers holding 4.8 GB of RAM.'],
+        res: ['13.6 → 5.7 min per pull request in two repositories (−58%), measured over 787 jobs', 'Production disk from 81% to 57% after cleaning the CI container stack'] },
+      pt: { st: 'Plataforma de CI/CD · 2026', role: 'Desenhei e implantei',
+        prob: 'Só 4 de 23 repositórios tinham CI. Os builds rodavam no servidor de produção e deixavam o disco em 81%, e no outro runner cada pull request levava 13,6 minutos.',
+        did: ['Workflows reutilizáveis para Node, .NET e Python, com actions fixadas por SHA, varredura de segredos e merge automático do Dependabot em patch e minor.',
+          'Tirei um cache do npm que custava mais do que economizava e levei o runner para SSD.',
+          'Levei a maior parte dos jobs de CI da produção para uma VM própria, com runners efêmeros de um job só.',
+          'Achei por que o CI caía: 137 containers de teste vazados prendiam 4,8 GB de RAM.'],
+        res: ['13,6 → 5,7 min por pull request em dois repositórios (−58%), medido em 787 jobs', 'Disco da produção de 81% para 57% depois de limpar a pilha de containers do CI'] } },
+
+    { name: 'Deploy gate', tint: '#7c86ff', img: 'deploy-gate', stack: ['Node.js', 'discord.js', 'GitHub Actions', 'Docker', 'Traefik'],
+      en: { st: 'Deploy approval · 2026', role: '86 of 118 pull requests',
+        prob: 'A merge to main could not go to production without someone deciding it, and the team kept losing track between task, pull request and deploy.',
+        did: ['Green CI on main posts a card in Discord with Approve and Reject. Only people on an allowlist can approve.',
+          'GitHub Actions deploys and records who approved. The request expires in 24 h, and a new push cancels the old one.',
+          'Tasks and pull requests linked by webhook in seconds, replacing my own script that checked every 8 minutes.',
+          'A documents board in a Discord forum, with deadlines and history.'],
+        res: ['Used by 4 or more production systems', 'Merging to main never deploys by itself: every deploy goes through a recorded approval'] },
+      pt: { name: 'Portão de deploy', st: 'Aprovação de deploy · 2026', role: '86 de 118 pull requests',
+        prob: 'Um merge na main não podia ir para produção sem alguém decidir, e o time perdia o fio entre tarefa, pull request e deploy.',
+        did: ['CI verde na main posta um card no Discord com Aprovar e Recusar. Só quem está na lista de aprovadores libera.',
+          'O GitHub Actions publica e grava quem aprovou. O pedido expira em 24 h, e um push novo cancela o antigo.',
+          'Tarefa e pull request ligadas por webhook em segundos, no lugar de um script meu que consultava a cada 8 minutos.',
+          'Quadro de documentos num fórum do Discord, com prazos e histórico.'],
+        res: ['Em uso em 4 ou mais sistemas de produção', 'Merge na main nunca publica sozinho: todo deploy passa por uma aprovação registrada'] } },
+
+    { name: 'Elenchos', tint: '#3fb950', img: 'elenchos-gates', stack: ['Python', 'SARIF', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+      en: { st: 'Code quality · 2026', role: 'Built it from scratch · 29 of 42 pull requests',
+        prob: 'The repositories are private. Free SonarQube only analyzes main, and running its server would take 2–4 GB on the production machine.',
+        did: ['Instead of a new analysis engine, it reads SARIF from linters we already run, grades each repository from A to E and comments on the pull request.',
+          'Ran it on real code and fixed the biases that inflated the grade: test-file noise, a false positive on the most severe rule, a wrong fallback.',
+          'Suppressions live in the repository and need a written reason.'],
+        res: ['Pilot noise: 111 → 43 alerts (−61%) after separating test files', 'Bugs in the largest system: 977 → 52 after fixing the classification'] },
+      pt: { st: 'Qualidade de código · 2026', role: 'Criei do zero · 29 de 42 pull requests',
+        prob: 'Os repositórios são privados. O SonarQube gratuito só analisa a main, e o servidor dele ocuparia 2 a 4 GB na máquina de produção.',
+        did: ['Em vez de um motor de análise novo, ele lê o SARIF dos linters que já rodavam, dá nota de A a E a cada repositório e comenta na pull request.',
+          'Rodei em código real e corrigi os vieses que inflavam a nota: ruído de arquivo de teste, falso positivo na regra mais grave, classificação errada por padrão.',
+          'Supressões ficam no repositório e exigem justificativa escrita.'],
+        res: ['Ruído no piloto: de 111 para 43 alertas (−61%) ao separar arquivos de teste', 'Bugs do maior sistema: 977 → 52 depois de corrigir a classificação'] } },
+
+    { name: 'Star Fire', tint: '#ef4444', img: 'starfire', pos: '0 0', link: 'https://github.com/LucasEdu07/StarFireCRM', site: 'https://fire-safe-sjc.vercel.app',
+      stack: ['C# / .NET 8', 'WPF', 'EF Core', 'SQLite', 'React', 'Vercel'],
+      en: { st: 'Sold to a client · 2026', role: 'My own product, sold to Star Fire',
+        prob: 'Star Fire, a fire safety company in São José dos Campos, tracked clients, extinguisher and permit expirations and payments without a system, and needed it to work offline.',
+        did: ['Desktop CRM that runs offline: clients, expiration alerts, payments, a dashboard, backup and Excel import and export.',
+          'Installer, operating guide and update guide for the client. 7 versions in under two weeks (1.0.4 to 1.0.10).',
+          'Lead-capture landing page with Google reviews and cookie consent.'],
+        res: ['CRM sold to Star Fire', 'Landing page live at fire-safe-sjc.vercel.app'] },
+      pt: { st: 'Vendido a cliente · 2026', role: 'Produto meu, vendido à Star Fire',
+        prob: 'A Star Fire, empresa de prevenção de incêndio de São José dos Campos, controlava clientes, vencimentos de extintores e alvarás e pagamentos sem sistema, e precisava de algo que funcionasse sem internet.',
+        did: ['CRM desktop que roda offline: clientes, alertas de vencimento, pagamentos, painel, backup e importação e exportação em Excel.',
+          'Instalador, manual de operação e manual de atualização para o cliente. 7 versões em menos de duas semanas (1.0.4 a 1.0.10).',
+          'Landing page de captação de leads, com avaliações do Google e consentimento de cookies.'],
+        res: ['CRM vendido à Star Fire', 'Landing no ar em fire-safe-sjc.vercel.app'] } },
+
+    { name: 'Ombudsman', tint: '#ff5a64', img: 'ouvidoria', blur: true, stack: ['React', 'Supabase', 'Java Spring Boot', 'PostgreSQL 18'],
+      en: { st: 'SaaS with payments · 2026', role: '115 of 253 pull requests',
+        prob: 'Vehicle inspection companies accredited by DETRAN (ECVs) need an ombudsman service with a 30-day deadline, contracts, billing and invoices in one place.',
+        did: ['Payments by Pix, card and boleto through PagoExpress and Mercado Pago, reconciling unconfirmed Pix every 15 minutes, and fixed duplicate charges.',
+          'Row-level security, private files and a migration freeze check in CI.',
+          'Prepared the move of the database to PostgreSQL 18 on dedicated VMs, with TLS, encrypted backups and a replica, rehearsed with real data.',
+          'Deadline escalation that alerts whoever is responsible for each complaint.'],
+        res: ['Real payments running in production', 'Database cutover rehearsed with real data: about 1 min 25 s'] },
+      pt: { name: 'Ouvidoria', st: 'SaaS com pagamentos · 2026', role: '115 de 253 pull requests',
+        prob: 'Empresas de vistoria credenciadas pelo DETRAN (ECVs) precisam de ouvidoria com prazo de 30 dias, contratos, cobrança e nota fiscal num lugar só.',
+        did: ['Pagamento por Pix, cartão e boleto via PagoExpress e Mercado Pago, com conciliação do Pix não confirmado a cada 15 minutos, e correção de cobranças duplicadas.',
+          'Segurança por linha no banco (RLS), arquivos privados e freio de migration no CI.',
+          'Preparei a migração do banco para PostgreSQL 18 em VMs dedicadas, com TLS, backup cifrado e réplica, ensaiada com dados reais.',
+          'Escalação de prazo que avisa quem responde por cada manifestação.'],
+        res: ['Pagamentos reais rodando em produção', 'Corte do banco ensaiado com dados reais: cerca de 1 min 25 s'] } },
+
+    { name: 'lexIA', tint: '#e3b341', img: 'portal', blur: true, stack: ['Node.js', 'PostgreSQL', 'Docker', 'Discord API'],
+      en: { st: 'Legal portal · 2026', role: 'Built it from scratch · 76 of 86 pull requests',
+        prob: 'Questions and answers between engineering and the lawyer went through WhatsApp. Nobody could tell whether something had been sent, or through which channel.',
+        did: ['The lawyer reads each document, comments on the exact passage and replies. Everything syncs both ways with a Discord forum.',
+          'Electronic signature with evidence the database cannot change, confirmation by password and code, and an RFC 3161 timestamp.',
+          'Staff log in only with 2FA. Uploads are released after an antivirus scan. Data deletion runs as a dry run first, with a report.'],
+        res: ['In production, with approved deploys', 'First restore test recorded'] },
+      pt: { st: 'Portal jurídico · 2026', role: 'Criei do zero · 76 de 86 pull requests',
+        prob: 'Perguntas e respostas entre a engenharia e a advogada andavam pelo WhatsApp. Ninguém sabia se algo já tinha sido enviado, nem por qual canal.',
+        did: ['A advogada lê cada documento, comenta no trecho exato e responde. Tudo sincroniza nos dois sentidos com um fórum do Discord.',
+          'Assinatura eletrônica com evidência que o banco não deixa alterar, confirmação por senha e código, e carimbo de tempo RFC 3161.',
+          'A equipe só entra com 2FA. Arquivo enviado só é liberado depois do antivírus. A eliminação de dados roda primeiro como simulação, com relatório.'],
+        res: ['Em produção, com deploy aprovado', 'Primeiro teste de restauração registrado'] } },
+
+    { name: 'Coworking', tint: '#4f8dfd', img: 'coworking', stack: ['React 19', 'TanStack', 'Tailwind', 'Supabase', 'PostgreSQL'],
+      en: { st: 'Website and app · 2026', role: '82 of 146 pull requests',
+        prob: 'A coworking space needed to sell plans, book rooms, get paid by Pix and track members’ mail without spreadsheets.',
+        did: ['Domain layer and data access rebuilt from the first version.',
+          'Security: rate limiting, account lockout, a least-privilege database role and an open-redirect fix.',
+          'Pix payments with reconciliation, and a mail panel: the front desk logs it, the member follows it.',
+          'Redesign of the public site and the member panel.'],
+        res: ['Site and member panel in production', 'Test coverage measured by the quality gate'] },
+      pt: { st: 'Site e app · 2026', role: '82 de 146 pull requests',
+        prob: 'Um coworking precisava vender planos, reservar salas, receber por Pix e acompanhar as correspondências dos clientes sem planilha.',
+        did: ['Camada de domínio e acesso a dados refeitos a partir da primeira versão.',
+          'Segurança: limite de requisições, bloqueio de conta, papel do banco com o mínimo de privilégio e correção de open redirect.',
+          'Pix com conciliação, e painel de correspondências: a recepção registra, o cliente acompanha.',
+          'Redesign do site público e do painel do cliente.'],
+        res: ['Site e painel em produção', 'Cobertura de testes medida pelo portão de qualidade'] } },
+
+    { name: 'Porto Prime', tint: '#38bdf8', viz: 'stats', tile: '14/14', link: 'https://github.com/LucasEdu07/portoprime-onboarding',
+      stack: ['Next.js', 'Prisma', 'PostgreSQL', 'Ollama', 'Qwen', 'pgvector'],
+      stats: [{ v: '14/14', en: 'cases passed on my own 14-case eval set', pt: 'casos aprovados no meu conjunto de 14 casos' },
+        { v: '0/35', en: 'handoffs the small model got right through tools', pt: 'handoffs que o modelo pequeno acertou via tools' },
+        { v: '100%', en: 'precision and recall on handoff, after the fix', pt: 'precisão e recall no handoff, depois da correção' }],
+      en: { st: 'Client project · 2026', role: 'Built it for the client',
+        prob: 'A consórcio broker needed to capture and qualify leads with less drop-off, ready to feed a CRM.',
+        did: ['Mobile-first 5-step form that saves every step, so whoever drops out is still a lead.',
+          'A local sales assistant on Telegram running a 3B model on CPU.',
+          'Tests showed the small model could not call tools (0 of 35), so handoff, opt-out and qualification moved into code.',
+          'An evaluation harness to measure each change.'],
+        res: ['Eval: 14 of 14 on my own test set', 'Handoff with 100% precision and recall'] },
+      pt: { st: 'Projeto para cliente · 2026', role: 'Construí para o cliente',
+        prob: 'Uma corretora de consórcio precisava captar e qualificar leads com menos abandono, já pronto para alimentar um CRM.',
+        did: ['Formulário mobile de 5 etapas que salva cada passo: quem desiste no meio continua sendo um lead.',
+          'Assistente de vendas local no Telegram, com um modelo de 3B rodando em CPU.',
+          'Os testes mostraram que o modelo pequeno não chamava tools (0 de 35), então handoff, opt-out e qualificação passaram para o código.',
+          'Bateria de avaliação para medir cada mudança.'],
+        res: ['Avaliação: 14 de 14 no meu conjunto de testes', 'Handoff com 100% de precisão e recall'] } },
+
+    { name: 'AI cost', tint: '#c084fc', viz: 'stats', tile: '98.7%', stack: ['Python', 'SQLite', 'C#', 'Claude Code'],
+      stats: [{ v: '98.7%', vPt: '98,7%', en: 'of subagent cost was going to the most expensive model', pt: 'do custo dos subagentes ia para o modelo mais caro' },
+        { v: '863 MB', en: 'of usage history turned into a SQL query', pt: 'de histórico de uso virando uma consulta SQL' },
+        { v: '0.2 s', vPt: '0,2 s', en: 'to update the index', pt: 'para atualizar o índice' }],
+      en: { st: 'AI in development · 2026', role: 'Designed and built it',
+        prob: 'I used AI agents every day and had no idea what it cost or where the money went.',
+        did: ['Indexed the usage history in SQLite: 863 MB in 58 files became a query, with 0.2 s updates.',
+          'Measured the spend and found 98.7% of subagent cost in the most expensive model, inherited by default.',
+          'Turned that into a rule: each task type gets its own model, with permissions per role.',
+          'A terminal cockpit that restores each project’s tab and shows token usage per project.'],
+        res: ['Cause of 98.7% of the cost found, and a rule now sets the model per task type', 'US$ 4,669 in list price, measured over 1,386 subagent transcripts'] },
+      pt: { name: 'Custo de IA', st: 'IA no desenvolvimento · 2026', role: 'Desenhei e construí',
+        prob: 'Eu usava agentes de IA todo dia e não sabia quanto custava nem para onde ia o dinheiro.',
+        did: ['Indexei o histórico de uso em SQLite: 863 MB em 58 arquivos viraram uma consulta, com atualização em 0,2 s.',
+          'Medi o gasto e achei 98,7% do custo dos subagentes no modelo mais caro, herdado por padrão.',
+          'Virou regra: cada tipo de tarefa tem o próprio modelo, com permissões por papel.',
+          'Um cockpit de terminais que restaura a aba de cada projeto e mostra o consumo de tokens por projeto.'],
+        res: ['Causa de 98,7% do custo achada, e uma regra agora define o modelo por tipo de tarefa', 'US$ 4.669 em preço de lista, medidos em 1.386 transcrições de subagentes'] } },
+
+    { name: 'Amo Minha Babá', tint: '#f472b6', img: 'amominhababa', stack: ['Remotion', 'React', 'TypeScript', 'Playwright'],
+      en: { st: 'Client project · 2026', role: 'Made it for the client',
+        prob: 'A nanny platform needed to present itself and teach nannies to use their area of the app.',
+        did: ['Two vertical videos made in code with Remotion: a 30 s presentation and a 73.8 s tutorial with 7 modules.',
+          'Real screens captured with Playwright against a mocked API, so only fictional data appears.',
+          'Captions on screen, and music and effects synced to the beat.'],
+        res: ['6 versions rendered: with and without music, and narrated'] },
+      pt: { st: 'Projeto para cliente · 2026', role: 'Fiz para o cliente',
+        prob: 'Uma plataforma de babás precisava se apresentar e ensinar a babá a usar a área dela no app.',
+        did: ['Dois vídeos verticais feitos em código com Remotion: apresentação de 30 s e tutorial de 73,8 s com 7 módulos.',
+          'Telas reais capturadas com Playwright sobre uma API simulada, para só aparecer dado fictício.',
+          'Legenda na tela, e música e efeitos sincronizados com a batida.'],
+        res: ['6 versões renderizadas: com e sem música, e narrada'] } },
+
+    { name: 'Bubonical Dead', tint: '#f59e0b', img: 'bubonical', stack: ['Godot 4', 'C#', '.NET'],
+      en: { st: 'My game · 2026', role: 'Solo project',
+        prob: 'A first-person survival game in a medieval village under siege by the plague, where villagers remember what you do and react to it.',
+        did: ['The village simulation is plain C#, tested apart from the engine: 5 NPCs have to survive 24 h and 72 h.',
+          'Moved from Unity to Godot 4 without rewriting the simulation.',
+          '46 design documents, and a closed playtest page ready for itch.io.'],
+        res: ['1,722 commits since June 2026', 'Playable prototype'] },
+      pt: { st: 'Meu jogo · 2026', role: 'Projeto solo',
+        prob: 'Survival em primeira pessoa numa vila medieval sitiada pela peste, em que os moradores lembram o que você faz e reagem.',
+        did: ['A simulação da vila é C# puro, testada fora da engine: 5 NPCs precisam sobreviver 24 h e 72 h.',
+          'Migrei de Unity para Godot 4 sem reescrever a simulação.',
+          '46 documentos de design e página de playtest fechado pronta para o itch.io.'],
+        res: ['1.722 commits desde junho de 2026', 'Protótipo jogável'] } },
   ].map(p => ({ ...p, ...p[pt ? 'pt' : 'en'] }));
   const lib = $('.ps'), track = $('.ps-track'), info = $('.ps-info'), bgs = $$('.ps-bg i');
   const nameH = $('.ps-name h3'), nameP = $('.ps-name p'), startBtn = $('.ps-start button');
   const url = p => `assets/${p.img}.webp`;
   $('.count', lib).textContent = `${P.length} ${L.projects}`;
   track.setAttribute('aria-label', L.list);
-  track.innerHTML = P.map((p, i) => `<div class="ps-tile" role="option" id="ps-${i}" aria-label="${p.name}" style="background-image:url(${url(p)})"></div>`).join('');
+  track.innerHTML = P.map((p, i) => p.img
+    ? `<div class="ps-tile" role="option" id="ps-${i}" aria-label="${p.name}" style="background-image:url(${url(p)})"></div>`
+    : `<div class="ps-tile viz" role="option" id="ps-${i}" aria-label="${p.name}" style="--t:${p.tint}"><span>${pt ? p.tile.replace('.', ',') : p.tile}</span></div>`).join('');
   const tiles = $$('.ps-tile', track);
-  const small = () => tiles[0].getBoundingClientRect().width === 0 ? 140 : (matchMedia('(max-width: 760px)').matches ? 92 : 140);
+  const small = () => tiles[0].getBoundingClientRect().width === 0 ? 116 : (matchMedia('(max-width: 760px)').matches ? 92 : 116);
   let cur = -1, bgOn = 0;
-  const open = () => window.open(url(P[cur]), '_blank', 'noopener');
+  const target = p => p.img ? url(p) : (p.link || '');
+  const open = () => { const t = target(P[cur]); if (t) window.open(t, '_blank', 'noopener'); };
   const show = i => {
     i = (i + P.length) % P.length; if (i === cur) return; cur = i; const p = P[i];
     tiles.forEach((t, k) => { t.classList.toggle('on', k === i); t.classList.toggle('past', k < i); t.setAttribute('aria-selected', k === i); });
     track.setAttribute('aria-activedescendant', `ps-${i}`);
     track.style.transform = `translateX(${-i * (small() + 12)}px)`;
     lib.style.setProperty('--tint', p.tint);
-    bgOn = 1 - bgOn; bgs[bgOn].style.backgroundImage = `url(${url(p)})`; bgs[bgOn].classList.add('on'); bgs[1 - bgOn].classList.remove('on');
+    bgOn = 1 - bgOn; bgs[bgOn].style.backgroundImage = p.img ? `url(${url(p)})` : 'none'; bgs[bgOn].classList.add('on'); bgs[1 - bgOn].classList.remove('on');
     nameH.textContent = p.name; nameP.textContent = p.st;
-    info.innerHTML = `<a class="ps-card shot${p.phone ? ' phone' : ''}" href="${url(p)}" target="_blank" rel="noopener"><img src="${url(p)}" alt="${p.name}, ${L.screen}"><span class="lb">${L.shot}</span>${p.blur ? `<span class="blur">${L.blur}</span>` : ''}</a>
-      <div class="ps-card"><span class="lb">${L.what}</span><p class="hook">${p.hook}</p><p class="desc">${p.desc}</p></div>
-      <div class="ps-card"><span class="lb">${L.stack}</span><ul>${p.stack.map(x => `<li>${x}</li>`).join('')}</ul><p class="role">${p.role}</p></div>`;
+    startBtn.textContent = p.img ? L.open : L.code; startBtn.hidden = !target(p);
+    const li = xs => xs.map(x => `<li>${x}</li>`).join('');
+    const first = p.img
+      ? `<a class="ps-card shot${p.phone ? ' phone' : ''}" href="${url(p)}" target="_blank" rel="noopener"><img src="${url(p)}" alt="${p.name}, ${L.screen}"${p.pos ? ` style="object-position:${p.pos}"` : ''}><span class="lb">${L.shot}</span>${p.blur ? `<span class="blur">${L.blur}</span>` : ''}</a>`
+      : p.viz === 'bars'
+        ? `<div class="ps-card viz"><span class="lb">${L.meas}</span>${p.bars.map(b => { const t = b[pt ? 'pt' : 'en'], m = Math.max(b.a, b.b); return `<div class="bar"><p>${t[0]}</p><div class="tr"><i style="width:${b.a / m * 62}%"></i><span>${L.before} ${t[1]}</span></div><div class="tr now"><i style="width:${b.b / m * 62}%"></i><span>${L.after} ${t[2]}</span></div></div>`; }).join('')}</div>`
+        : `<div class="ps-card viz"><span class="lb">${L.meas}</span>${p.stats.map(x => `<div class="stat"><b>${pt && x.vPt ? x.vPt : x.v}</b><span>${x[pt ? 'pt' : 'en']}</span></div>`).join('')}</div>`;
+    const links = [p.link && `<a href="${p.link}" target="_blank" rel="noopener">${L.code} ↗</a>`, p.site && `<a href="${p.site}" target="_blank" rel="noopener">${L.site} ↗</a>`].filter(Boolean).join('');
+    info.innerHTML = `${first}
+      <div class="ps-card"><span class="lb">${L.prob}</span><p class="prob">${p.prob}</p><span class="lb">${L.did}</span><ul class="did">${li(p.did)}</ul></div>
+      <div class="ps-card"><span class="lb">${L.res}</span><ul class="res">${li(p.res)}</ul><span class="lb">${L.stack}</span><p class="chips">${p.stack.map(x => `<span>${x}</span>`).join('')}</p><p class="role">${p.role}</p>${links ? `<p class="links">${links}</p>` : ''}</div>`;
   };
   tiles.forEach((t, i) => t.addEventListener('click', () => i === cur ? open() : show(i)));
   startBtn.addEventListener('click', open);
